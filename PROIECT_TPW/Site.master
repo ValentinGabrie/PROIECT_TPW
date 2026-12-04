@@ -84,7 +84,7 @@
         </div>
         <div class="container body-content">
             <div class="exam-header">
-                <h2>PROIECT ASP.NET APLICATIE SALARIZARE - NUME STUDENT</h2>
+                <h2>PROIECT ASP.NET APLICATIE SALARIZARE - NICOLA VALENTIN GABRIEL</h2>
                 <asp:UpdatePanel ID="UpdatePanelHeader" runat="server" UpdateMode="Conditional">
                     <ContentTemplate>
                         <asp:Timer ID="TimerHeader" runat="server" Interval="2000" OnTick="TimerHeader_Tick"></asp:Timer>

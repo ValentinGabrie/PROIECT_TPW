@@ -158,6 +158,8 @@ public partial class ActualizareDate : Page
 
     protected void btnSalveazaMultiplu_Click(object sender, EventArgs e)
     {
+        if (!Page.IsValid) return;
+
         using (OracleConnection conn = new OracleConnection(SecurityHelper.ConnectionString))
         {
             conn.Open();

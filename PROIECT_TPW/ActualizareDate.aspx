@@ -1,4 +1,4 @@
-<%@ Page Title="Actualizare Date Angajati" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="ActualizareDate.aspx.cs" Inherits="ActualizareDate" %>
+<%@ Page Title="Actualizare Date Angajati" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="ActualizareDate.aspx.cs" Inherits="ActualizareDate" UnobtrusiveValidationMode="None" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h3>Actualizare date angajati</h3>
@@ -13,7 +13,7 @@
         <asp:Button ID="btnToti" runat="server" Text="Afiseaza toti" CssClass="btn btn-default" OnClick="btnToti_Click" CausesValidation="false" />
         &nbsp;|&nbsp;
         <asp:Button ID="btnModMultiplu" runat="server" Text="Mod editare multipla (Premii / Retineri)" CssClass="btn btn-warning" OnClick="btnModMultiplu_Click" CausesValidation="false" />
-        <asp:Button ID="btnSalveazaMultiplu" runat="server" Text="Salveaza toate modificarile (Tranzactie)" CssClass="btn btn-success" Visible="false" OnClick="btnSalveazaMultiplu_Click" CausesValidation="false" />
+        <asp:Button ID="btnSalveazaMultiplu" runat="server" Text="Salveaza toate modificarile (Tranzactie)" CssClass="btn btn-success" Visible="false" OnClick="btnSalveazaMultiplu_Click" CausesValidation="true" ValidationGroup="BatchEdit" />
     </div>
 
     <asp:Label ID="lblMesaj" runat="server" Font-Bold="true"></asp:Label>
@@ -28,15 +28,15 @@
             OnRowCancelingEdit="gvAngajati_RowCancelingEdit"
             OnRowUpdating="gvAngajati_RowUpdating">
             <Columns>
-                <asp:CommandField ShowEditButton="True" EditText="Edit" UpdateText="Salveaza" CancelText="Anuleaza" />
+                <asp:CommandField ShowEditButton="True" EditText="Edit" UpdateText="Salveaza" CancelText="Anuleaza" ValidationGroup="EditRow" />
                 <asp:BoundField DataField="NR_CRT" HeaderText="NR.CRT" ReadOnly="True" />
 
                 <asp:TemplateField HeaderText="NUME">
                     <ItemTemplate><%# Eval("NUME") %></ItemTemplate>
                     <EditItemTemplate>
                         <asp:TextBox ID="txtNume" runat="server" Text='<%# Bind("NUME") %>' Width="100px" />
-                        <asp:RequiredFieldValidator ID="rfvNume" runat="server" ControlToValidate="txtNume" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
-                        <asp:RegularExpressionValidator ID="revNume" runat="server" ControlToValidate="txtNume" ValidationExpression="^[a-zA-Z\-\s]{1,50}$" ErrorMessage="Litere!" ForeColor="Red" Display="Dynamic" />
+                        <asp:RequiredFieldValidator ID="rfvNume" runat="server" ControlToValidate="txtNume" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+                        <asp:RegularExpressionValidator ID="revNume" runat="server" ControlToValidate="txtNume" ValidationGroup="EditRow" ValidationExpression="^[a-zA-Zãâî??ÃÂÎ??\-\s]{1,50}$" ErrorMessage="Litere!" ForeColor="Red" Display="Dynamic" />
                     </EditItemTemplate>
                 </asp:TemplateField>
 
@@ -44,8 +44,8 @@
                     <ItemTemplate><%# Eval("PRENUME") %></ItemTemplate>
                     <EditItemTemplate>
                         <asp:TextBox ID="txtPrenume" runat="server" Text='<%# Bind("PRENUME") %>' Width="100px" />
-                        <asp:RequiredFieldValidator ID="rfvPrenume" runat="server" ControlToValidate="txtPrenume" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
-                        <asp:RegularExpressionValidator ID="revPrenume" runat="server" ControlToValidate="txtPrenume" ValidationExpression="^[a-zA-Z\-\s]{1,50}$" ErrorMessage="Litere!" ForeColor="Red" Display="Dynamic" />
+                        <asp:RequiredFieldValidator ID="rfvPrenume" runat="server" ControlToValidate="txtPrenume" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+                        <asp:RegularExpressionValidator ID="revPrenume" runat="server" ControlToValidate="txtPrenume" ValidationGroup="EditRow" ValidationExpression="^[a-zA-Zãâî??ÃÂÎ??\-\s]{1,50}$" ErrorMessage="Litere!" ForeColor="Red" Display="Dynamic" />
                     </EditItemTemplate>
                 </asp:TemplateField>
 
@@ -53,7 +53,7 @@
                     <ItemTemplate><%# Eval("FUNCTIE") %></ItemTemplate>
                     <EditItemTemplate>
                         <asp:TextBox ID="txtFunctie" runat="server" Text='<%# Bind("FUNCTIE") %>' Width="100px" />
-                        <asp:RequiredFieldValidator ID="rfvFunctie" runat="server" ControlToValidate="txtFunctie" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+                        <asp:RequiredFieldValidator ID="rfvFunctie" runat="server" ControlToValidate="txtFunctie" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
                     </EditItemTemplate>
                 </asp:TemplateField>
 
@@ -61,8 +61,9 @@
                     <ItemTemplate><%# Eval("SALAR_BAZA") %></ItemTemplate>
                     <EditItemTemplate>
                         <asp:TextBox ID="txtSalar" runat="server" Text='<%# Bind("SALAR_BAZA") %>' Width="75px" />
-                        <asp:RequiredFieldValidator ID="rfvSalar" runat="server" ControlToValidate="txtSalar" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
-                        <asp:RangeValidator ID="rvSalar" runat="server" ControlToValidate="txtSalar" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
+                        <asp:RequiredFieldValidator ID="rfvSalar" runat="server" ControlToValidate="txtSalar" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+                        <asp:RegularExpressionValidator ID="revSalar" runat="server" ControlToValidate="txtSalar" ValidationGroup="EditRow" ValidationExpression="^\d+$" ErrorMessage="Cifre!" ForeColor="Red" Display="Dynamic" />
+                        <asp:RangeValidator ID="rvSalar" runat="server" ControlToValidate="txtSalar" ValidationGroup="EditRow" Type="Integer" MinimumValue="1" MaximumValue="1000000" ErrorMessage=">=1!" ForeColor="Red" Display="Dynamic" />
                     </EditItemTemplate>
                 </asp:TemplateField>
 
@@ -70,7 +71,9 @@
                     <ItemTemplate><%# Eval("SPOR_PROC") %></ItemTemplate>
                     <EditItemTemplate>
                         <asp:TextBox ID="txtSpor" runat="server" Text='<%# Bind("SPOR_PROC") %>' Width="55px" />
-                        <asp:RangeValidator ID="rvSpor" runat="server" ControlToValidate="txtSpor" Type="Integer" MinimumValue="0" MaximumValue="100" ErrorMessage="0-100!" ForeColor="Red" Display="Dynamic" />
+                        <asp:RequiredFieldValidator ID="rfvSpor" runat="server" ControlToValidate="txtSpor" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+                        <asp:RegularExpressionValidator ID="revSpor" runat="server" ControlToValidate="txtSpor" ValidationGroup="EditRow" ValidationExpression="^\d+$" ErrorMessage="Cifre!" ForeColor="Red" Display="Dynamic" />
+                        <asp:RangeValidator ID="rvSpor" runat="server" ControlToValidate="txtSpor" ValidationGroup="EditRow" Type="Integer" MinimumValue="0" MaximumValue="100" ErrorMessage="0-100!" ForeColor="Red" Display="Dynamic" />
                     </EditItemTemplate>
                 </asp:TemplateField>
 
@@ -78,10 +81,15 @@
                     <ItemTemplate>
                         <asp:Label ID="lblPremii" runat="server" Text='<%# Eval("PREMII_BRUTE") %>' Visible='<%# !EsteModMultiplu %>' />
                         <asp:TextBox ID="txtPremiiBatch" runat="server" Text='<%# Eval("PREMII_BRUTE") %>' Width="70px" Visible='<%# EsteModMultiplu %>' />
+                        <asp:RequiredFieldValidator ID="rfvPremiiBatch" runat="server" ControlToValidate="txtPremiiBatch" ValidationGroup="BatchEdit" Visible='<%# EsteModMultiplu %>' ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+                        <asp:RegularExpressionValidator ID="revPremiiBatch" runat="server" ControlToValidate="txtPremiiBatch" ValidationGroup="BatchEdit" Visible='<%# EsteModMultiplu %>' ValidationExpression="^\d+$" ErrorMessage="Cifre!" ForeColor="Red" Display="Dynamic" />
+                        <asp:RangeValidator ID="rvPremiiBatch" runat="server" ControlToValidate="txtPremiiBatch" ValidationGroup="BatchEdit" Visible='<%# EsteModMultiplu %>' Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
                     </ItemTemplate>
                     <EditItemTemplate>
                         <asp:TextBox ID="txtPremii" runat="server" Text='<%# Bind("PREMII_BRUTE") %>' Width="70px" />
-                        <asp:RangeValidator ID="rvPremii" runat="server" ControlToValidate="txtPremii" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
+                        <asp:RequiredFieldValidator ID="rfvPremii" runat="server" ControlToValidate="txtPremii" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+                        <asp:RegularExpressionValidator ID="revPremii" runat="server" ControlToValidate="txtPremii" ValidationGroup="EditRow" ValidationExpression="^\d+$" ErrorMessage="Cifre!" ForeColor="Red" Display="Dynamic" />
+                        <asp:RangeValidator ID="rvPremii" runat="server" ControlToValidate="txtPremii" ValidationGroup="EditRow" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
                     </EditItemTemplate>
                 </asp:TemplateField>
 
@@ -95,10 +103,15 @@
                     <ItemTemplate>
                         <asp:Label ID="lblRetineri" runat="server" Text='<%# Eval("RETINERI") %>' Visible='<%# !EsteModMultiplu %>' />
                         <asp:TextBox ID="txtRetineriBatch" runat="server" Text='<%# Eval("RETINERI") %>' Width="70px" Visible='<%# EsteModMultiplu %>' />
+                        <asp:RequiredFieldValidator ID="rfvRetineriBatch" runat="server" ControlToValidate="txtRetineriBatch" ValidationGroup="BatchEdit" Visible='<%# EsteModMultiplu %>' ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+                        <asp:RegularExpressionValidator ID="revRetineriBatch" runat="server" ControlToValidate="txtRetineriBatch" ValidationGroup="BatchEdit" Visible='<%# EsteModMultiplu %>' ValidationExpression="^\d+$" ErrorMessage="Cifre!" ForeColor="Red" Display="Dynamic" />
+                        <asp:RangeValidator ID="rvRetineriBatch" runat="server" ControlToValidate="txtRetineriBatch" ValidationGroup="BatchEdit" Visible='<%# EsteModMultiplu %>' Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
                     </ItemTemplate>
                     <EditItemTemplate>
                         <asp:TextBox ID="txtRetineri" runat="server" Text='<%# Bind("RETINERI") %>' Width="70px" />
-                        <asp:RangeValidator ID="rvRetineri" runat="server" ControlToValidate="txtRetineri" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
+                        <asp:RequiredFieldValidator ID="rfvRetineri" runat="server" ControlToValidate="txtRetineri" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+                        <asp:RegularExpressionValidator ID="revRetineri" runat="server" ControlToValidate="txtRetineri" ValidationGroup="EditRow" ValidationExpression="^\d+$" ErrorMessage="Cifre!" ForeColor="Red" Display="Dynamic" />
+                        <asp:RangeValidator ID="rvRetineri" runat="server" ControlToValidate="txtRetineri" ValidationGroup="EditRow" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
                     </EditItemTemplate>
                 </asp:TemplateField>
 

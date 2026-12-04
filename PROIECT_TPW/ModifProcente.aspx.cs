@@ -8,6 +8,8 @@ public partial class ModifProcente : Page
 {
     protected void btnVerificaParola_Click(object sender, EventArgs e)
     {
+        if (!Page.IsValid) return;
+
         string hashIntrodus = SecurityHelper.ComputeSha256Hash(txtParolaAcces.Text);
 
         using (OracleConnection conn = new OracleConnection(SecurityHelper.ConnectionString))
@@ -45,9 +47,17 @@ public partial class ModifProcente : Page
     {
         if (!Page.IsValid) return;
 
-        decimal cas = decimal.Parse(txtCas.Text.Trim(), CultureInfo.InvariantCulture);
-        decimal cass = decimal.Parse(txtCass.Text.Trim(), CultureInfo.InvariantCulture);
-        decimal impozit = decimal.Parse(txtImpozit.Text.Trim(), CultureInfo.InvariantCulture);
+        decimal cas, cass, impozit;
+        bool okCas = decimal.TryParse(txtCas.Text.Trim().Replace(',', '.'), NumberStyles.Number, CultureInfo.InvariantCulture, out cas);
+        bool okCass = decimal.TryParse(txtCass.Text.Trim().Replace(',', '.'), NumberStyles.Number, CultureInfo.InvariantCulture, out cass);
+        bool okImp = decimal.TryParse(txtImpozit.Text.Trim().Replace(',', '.'), NumberStyles.Number, CultureInfo.InvariantCulture, out impozit);
+
+        if (!okCas || !okCass || !okImp || cas < 0 || cas > 1 || cass < 0 || cass > 1 || impozit < 0 || impozit > 1)
+        {
+            lblMesaj.ForeColor = System.Drawing.Color.Red;
+            lblMesaj.Text = "Procentele trebuie sa fie valori numerice intre 0 si 1 (ex: 0.25).";
+            return;
+        }
         string parolaNouaHash = string.IsNullOrWhiteSpace(txtParolaNoua.Text)
             ? null
             : SecurityHelper.ComputeSha256Hash(txtParolaNoua.Text);

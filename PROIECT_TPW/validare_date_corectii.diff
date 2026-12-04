@@ -1,0 +1,289 @@
+diff --git a/AdaugareAngajati.aspx b/AdaugareAngajati.aspx
+index 2222222..3333333 100644
+--- a/AdaugareAngajati.aspx
++++ b/AdaugareAngajati.aspx
+@@ -1,4 +1,4 @@
+-<%@ Page Title="Adaugare Angajati" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="AdaugareAngajati.aspx.cs" Inherits="AdaugareAngajati" %>
++<%@ Page Title="Adaugare Angajati" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="AdaugareAngajati.aspx.cs" Inherits="AdaugareAngajati" UnobtrusiveValidationMode="None" %>
+ 
+ <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+     <h3>Adaugare angajat nou</h3>
+@@ -12,7 +12,7 @@
+             <td>
+                 <asp:TextBox ID="txtNume" runat="server" CssClass="form-control" />
+                 <asp:RequiredFieldValidator ID="rfvNume" runat="server" ControlToValidate="txtNume" ErrorMessage="Introduceti numele!" ForeColor="Red" Display="Dynamic" />
+-                <asp:RegularExpressionValidator ID="revNume" runat="server" ControlToValidate="txtNume" ValidationExpression="^[a-zA-Z\-\s]{1,50}$" ErrorMessage="Doar litere (max 50 caractere)!" ForeColor="Red" Display="Dynamic" />
++                <asp:RegularExpressionValidator ID="revNume" runat="server" ControlToValidate="txtNume" ValidationExpression="^[a-zA-ZăâîșțĂÂÎȘȚ\-\s]{1,50}$" ErrorMessage="Doar litere (max 50 caractere)!" ForeColor="Red" Display="Dynamic" />
+             </td>
+         </tr>
+         <tr>
+@@ -20,7 +20,7 @@
+             <td>
+                 <asp:TextBox ID="txtPrenume" runat="server" CssClass="form-control" />
+                 <asp:RequiredFieldValidator ID="rfvPrenume" runat="server" ControlToValidate="txtPrenume" ErrorMessage="Introduceti prenumele!" ForeColor="Red" Display="Dynamic" />
+-                <asp:RegularExpressionValidator ID="revPrenume" runat="server" ControlToValidate="txtPrenume" ValidationExpression="^[a-zA-Z\-\s]{1,50}$" ErrorMessage="Doar litere (max 50 caractere)!" ForeColor="Red" Display="Dynamic" />
++                <asp:RegularExpressionValidator ID="revPrenume" runat="server" ControlToValidate="txtPrenume" ValidationExpression="^[a-zA-ZăâîșțĂÂÎȘȚ\-\s]{1,50}$" ErrorMessage="Doar litere (max 50 caractere)!" ForeColor="Red" Display="Dynamic" />
+             </td>
+         </tr>
+         <tr>
+@@ -35,6 +35,7 @@
+             <td>
+                 <asp:TextBox ID="txtSalarBaza" runat="server" CssClass="form-control" />
+                 <asp:RequiredFieldValidator ID="rfvSalar" runat="server" ControlToValidate="txtSalarBaza" ErrorMessage="Introduceti salarul de baza!" ForeColor="Red" Display="Dynamic" />
++                <asp:RegularExpressionValidator ID="revSalar" runat="server" ControlToValidate="txtSalarBaza" ValidationExpression="^\d+$" ErrorMessage="Doar valori numerice intregi pozitive!" ForeColor="Red" Display="Dynamic" />
+                 <asp:RangeValidator ID="rvSalar" runat="server" ControlToValidate="txtSalarBaza" Type="Integer" MinimumValue="1" MaximumValue="1000000" ErrorMessage="Introduceti un numar intreg intre 1 si 1.000.000!" ForeColor="Red" Display="Dynamic" />
+             </td>
+         </tr>
+@@ -43,6 +44,7 @@
+             <td>
+                 <asp:TextBox ID="txtSpor" runat="server" CssClass="form-control" Text="0" />
+                 <asp:RequiredFieldValidator ID="rfvSpor" runat="server" ControlToValidate="txtSpor" ErrorMessage="Introduceti sporul (0 implicit)!" ForeColor="Red" Display="Dynamic" />
++                <asp:RegularExpressionValidator ID="revSpor" runat="server" ControlToValidate="txtSpor" ValidationExpression="^\d+$" ErrorMessage="Doar valori numerice intregi pozitive!" ForeColor="Red" Display="Dynamic" />
+                 <asp:RangeValidator ID="rvSpor" runat="server" ControlToValidate="txtSpor" Type="Integer" MinimumValue="0" MaximumValue="100" ErrorMessage="Procentul trebuie sa fie intre 0 si 100!" ForeColor="Red" Display="Dynamic" />
+             </td>
+         </tr>
+@@ -50,14 +52,18 @@
+             <td><strong>Premii brute (RON):</strong></td>
+             <td>
+                 <asp:TextBox ID="txtPremii" runat="server" CssClass="form-control" Text="0" />
+-                <asp:RangeValidator ID="rvPremii" runat="server" ControlToValidate="txtPremii" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage="Introduceti un numar intreg >= 0!" ForeColor="Red" Display="Dynamic" />
++                <asp:RequiredFieldValidator ID="rfvPremii" runat="server" ControlToValidate="txtPremii" ErrorMessage="Introduceti premiile (0 implicit)!" ForeColor="Red" Display="Dynamic" />
++                <asp:RegularExpressionValidator ID="revPremii" runat="server" ControlToValidate="txtPremii" ValidationExpression="^\d+$" ErrorMessage="Doar valori numerice intregi pozitive!" ForeColor="Red" Display="Dynamic" />
++                <asp:RangeValidator ID="rvPremii" runat="server" ControlToValidate="txtPremii" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage="Introduceti un numar intreg intre 0 si 1.000.000!" ForeColor="Red" Display="Dynamic" />
+             </td>
+         </tr>
+         <tr>
+             <td><strong>Retineri (RON):</strong></td>
+             <td>
+                 <asp:TextBox ID="txtRetineri" runat="server" CssClass="form-control" Text="0" />
+-                <asp:RangeValidator ID="rvRetineri" runat="server" ControlToValidate="txtRetineri" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage="Introduceti un numar intreg >= 0!" ForeColor="Red" Display="Dynamic" />
++                <asp:RequiredFieldValidator ID="rfvRetineri" runat="server" ControlToValidate="txtRetineri" ErrorMessage="Introduceti retinerile (0 implicit)!" ForeColor="Red" Display="Dynamic" />
++                <asp:RegularExpressionValidator ID="revRetineri" runat="server" ControlToValidate="txtRetineri" ValidationExpression="^\d+$" ErrorMessage="Doar valori numerice intregi pozitive!" ForeColor="Red" Display="Dynamic" />
++                <asp:RangeValidator ID="rvRetineri" runat="server" ControlToValidate="txtRetineri" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage="Introduceti un numar intreg intre 0 si 1.000.000!" ForeColor="Red" Display="Dynamic" />
+             </td>
+         </tr>
+         <tr>
+diff --git a/ActualizareDate.aspx b/ActualizareDate.aspx
+index 2222222..3333333 100644
+--- a/ActualizareDate.aspx
++++ b/ActualizareDate.aspx
+@@ -1,4 +1,4 @@
+-<%@ Page Title="Actualizare Date Angajati" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="ActualizareDate.aspx.cs" Inherits="ActualizareDate" %>
++<%@ Page Title="Actualizare Date Angajati" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="ActualizareDate.aspx.cs" Inherits="ActualizareDate" UnobtrusiveValidationMode="None" %>
+ 
+ <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+     <h3>Actualizare date angajati</h3>
+@@ -13,7 +13,7 @@
+         <asp:Button ID="btnToti" runat="server" Text="Afiseaza toti" CssClass="btn btn-default" OnClick="btnToti_Click" CausesValidation="false" />
+         &nbsp;|&nbsp;
+         <asp:Button ID="btnModMultiplu" runat="server" Text="Mod editare multipla (Premii / Retineri)" CssClass="btn btn-warning" OnClick="btnModMultiplu_Click" CausesValidation="false" />
+-        <asp:Button ID="btnSalveazaMultiplu" runat="server" Text="Salveaza toate modificarile (Tranzactie)" CssClass="btn btn-success" Visible="false" OnClick="btnSalveazaMultiplu_Click" CausesValidation="false" />
++        <asp:Button ID="btnSalveazaMultiplu" runat="server" Text="Salveaza toate modificarile (Tranzactie)" CssClass="btn btn-success" Visible="false" OnClick="btnSalveazaMultiplu_Click" CausesValidation="true" ValidationGroup="BatchEdit" />
+     </div>
+ 
+     <asp:Label ID="lblMesaj" runat="server" Font-Bold="true"></asp:Label>
+@@ -28,15 +28,15 @@
+             OnRowCancelingEdit="gvAngajati_RowCancelingEdit"
+             OnRowUpdating="gvAngajati_RowUpdating">
+             <Columns>
+-                <asp:CommandField ShowEditButton="True" EditText="Edit" UpdateText="Salveaza" CancelText="Anuleaza" />
++                <asp:CommandField ShowEditButton="True" EditText="Edit" UpdateText="Salveaza" CancelText="Anuleaza" ValidationGroup="EditRow" />
+                 <asp:BoundField DataField="NR_CRT" HeaderText="NR.CRT" ReadOnly="True" />
+ 
+                 <asp:TemplateField HeaderText="NUME">
+                     <ItemTemplate><%# Eval("NUME") %></ItemTemplate>
+                     <EditItemTemplate>
+                         <asp:TextBox ID="txtNume" runat="server" Text='<%# Bind("NUME") %>' Width="100px" />
+-                        <asp:RequiredFieldValidator ID="rfvNume" runat="server" ControlToValidate="txtNume" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+-                        <asp:RegularExpressionValidator ID="revNume" runat="server" ControlToValidate="txtNume" ValidationExpression="^[a-zA-Z\-\s]{1,50}$" ErrorMessage="Litere!" ForeColor="Red" Display="Dynamic" />
++                        <asp:RequiredFieldValidator ID="rfvNume" runat="server" ControlToValidate="txtNume" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
++                        <asp:RegularExpressionValidator ID="revNume" runat="server" ControlToValidate="txtNume" ValidationGroup="EditRow" ValidationExpression="^[a-zA-ZăâîșțĂÂÎȘȚ\-\s]{1,50}$" ErrorMessage="Litere!" ForeColor="Red" Display="Dynamic" />
+                     </EditItemTemplate>
+                 </asp:TemplateField>
+ 
+@@ -44,8 +44,8 @@
+                     <ItemTemplate><%# Eval("PRENUME") %></ItemTemplate>
+                     <EditItemTemplate>
+                         <asp:TextBox ID="txtPrenume" runat="server" Text='<%# Bind("PRENUME") %>' Width="100px" />
+-                        <asp:RequiredFieldValidator ID="rfvPrenume" runat="server" ControlToValidate="txtPrenume" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+-                        <asp:RegularExpressionValidator ID="revPrenume" runat="server" ControlToValidate="txtPrenume" ValidationExpression="^[a-zA-Z\-\s]{1,50}$" ErrorMessage="Litere!" ForeColor="Red" Display="Dynamic" />
++                        <asp:RequiredFieldValidator ID="rfvPrenume" runat="server" ControlToValidate="txtPrenume" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
++                        <asp:RegularExpressionValidator ID="revPrenume" runat="server" ControlToValidate="txtPrenume" ValidationGroup="EditRow" ValidationExpression="^[a-zA-ZăâîșțĂÂÎȘȚ\-\s]{1,50}$" ErrorMessage="Litere!" ForeColor="Red" Display="Dynamic" />
+                     </EditItemTemplate>
+                 </asp:TemplateField>
+ 
+@@ -53,7 +53,7 @@
+                     <ItemTemplate><%# Eval("FUNCTIE") %></ItemTemplate>
+                     <EditItemTemplate>
+                         <asp:TextBox ID="txtFunctie" runat="server" Text='<%# Bind("FUNCTIE") %>' Width="100px" />
+-                        <asp:RequiredFieldValidator ID="rfvFunctie" runat="server" ControlToValidate="txtFunctie" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
++                        <asp:RequiredFieldValidator ID="rfvFunctie" runat="server" ControlToValidate="txtFunctie" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+                     </EditItemTemplate>
+                 </asp:TemplateField>
+ 
+@@ -61,8 +61,9 @@
+                     <ItemTemplate><%# Eval("SALAR_BAZA") %></ItemTemplate>
+                     <EditItemTemplate>
+                         <asp:TextBox ID="txtSalar" runat="server" Text='<%# Bind("SALAR_BAZA") %>' Width="75px" />
+-                        <asp:RequiredFieldValidator ID="rfvSalar" runat="server" ControlToValidate="txtSalar" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
+-                        <asp:RangeValidator ID="rvSalar" runat="server" ControlToValidate="txtSalar" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
++                        <asp:RequiredFieldValidator ID="rfvSalar" runat="server" ControlToValidate="txtSalar" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
++                        <asp:RegularExpressionValidator ID="revSalar" runat="server" ControlToValidate="txtSalar" ValidationGroup="EditRow" ValidationExpression="^\d+$" ErrorMessage="Cifre!" ForeColor="Red" Display="Dynamic" />
++                        <asp:RangeValidator ID="rvSalar" runat="server" ControlToValidate="txtSalar" ValidationGroup="EditRow" Type="Integer" MinimumValue="1" MaximumValue="1000000" ErrorMessage=">=1!" ForeColor="Red" Display="Dynamic" />
+                     </EditItemTemplate>
+                 </asp:TemplateField>
+ 
+@@ -70,7 +71,9 @@
+                     <ItemTemplate><%# Eval("SPOR_PROC") %></ItemTemplate>
+                     <EditItemTemplate>
+                         <asp:TextBox ID="txtSpor" runat="server" Text='<%# Bind("SPOR_PROC") %>' Width="55px" />
+-                        <asp:RangeValidator ID="rvSpor" runat="server" ControlToValidate="txtSpor" Type="Integer" MinimumValue="0" MaximumValue="100" ErrorMessage="0-100!" ForeColor="Red" Display="Dynamic" />
++                        <asp:RequiredFieldValidator ID="rfvSpor" runat="server" ControlToValidate="txtSpor" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
++                        <asp:RegularExpressionValidator ID="revSpor" runat="server" ControlToValidate="txtSpor" ValidationGroup="EditRow" ValidationExpression="^\d+$" ErrorMessage="Cifre!" ForeColor="Red" Display="Dynamic" />
++                        <asp:RangeValidator ID="rvSpor" runat="server" ControlToValidate="txtSpor" ValidationGroup="EditRow" Type="Integer" MinimumValue="0" MaximumValue="100" ErrorMessage="0-100!" ForeColor="Red" Display="Dynamic" />
+                     </EditItemTemplate>
+                 </asp:TemplateField>
+ 
+@@ -78,10 +81,15 @@
+                     <ItemTemplate>
+                         <asp:Label ID="lblPremii" runat="server" Text='<%# Eval("PREMII_BRUTE") %>' Visible='<%# !EsteModMultiplu %>' />
+                         <asp:TextBox ID="txtPremiiBatch" runat="server" Text='<%# Eval("PREMII_BRUTE") %>' Width="70px" Visible='<%# EsteModMultiplu %>' />
++                        <asp:RequiredFieldValidator ID="rfvPremiiBatch" runat="server" ControlToValidate="txtPremiiBatch" ValidationGroup="BatchEdit" Visible='<%# EsteModMultiplu %>' ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
++                        <asp:RegularExpressionValidator ID="revPremiiBatch" runat="server" ControlToValidate="txtPremiiBatch" ValidationGroup="BatchEdit" Visible='<%# EsteModMultiplu %>' ValidationExpression="^\d+$" ErrorMessage="Cifre!" ForeColor="Red" Display="Dynamic" />
++                        <asp:RangeValidator ID="rvPremiiBatch" runat="server" ControlToValidate="txtPremiiBatch" ValidationGroup="BatchEdit" Visible='<%# EsteModMultiplu %>' Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
+                     </ItemTemplate>
+                     <EditItemTemplate>
+                         <asp:TextBox ID="txtPremii" runat="server" Text='<%# Bind("PREMII_BRUTE") %>' Width="70px" />
+-                        <asp:RangeValidator ID="rvPremii" runat="server" ControlToValidate="txtPremii" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
++                        <asp:RequiredFieldValidator ID="rfvPremii" runat="server" ControlToValidate="txtPremii" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
++                        <asp:RegularExpressionValidator ID="revPremii" runat="server" ControlToValidate="txtPremii" ValidationGroup="EditRow" ValidationExpression="^\d+$" ErrorMessage="Cifre!" ForeColor="Red" Display="Dynamic" />
++                        <asp:RangeValidator ID="rvPremii" runat="server" ControlToValidate="txtPremii" ValidationGroup="EditRow" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
+                     </EditItemTemplate>
+                 </asp:TemplateField>
+ 
+@@ -95,10 +103,15 @@
+                     <ItemTemplate>
+                         <asp:Label ID="lblRetineri" runat="server" Text='<%# Eval("RETINERI") %>' Visible='<%# !EsteModMultiplu %>' />
+                         <asp:TextBox ID="txtRetineriBatch" runat="server" Text='<%# Eval("RETINERI") %>' Width="70px" Visible='<%# EsteModMultiplu %>' />
++                        <asp:RequiredFieldValidator ID="rfvRetineriBatch" runat="server" ControlToValidate="txtRetineriBatch" ValidationGroup="BatchEdit" Visible='<%# EsteModMultiplu %>' ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
++                        <asp:RegularExpressionValidator ID="revRetineriBatch" runat="server" ControlToValidate="txtRetineriBatch" ValidationGroup="BatchEdit" Visible='<%# EsteModMultiplu %>' ValidationExpression="^\d+$" ErrorMessage="Cifre!" ForeColor="Red" Display="Dynamic" />
++                        <asp:RangeValidator ID="rvRetineriBatch" runat="server" ControlToValidate="txtRetineriBatch" ValidationGroup="BatchEdit" Visible='<%# EsteModMultiplu %>' Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
+                     </ItemTemplate>
+                     <EditItemTemplate>
+                         <asp:TextBox ID="txtRetineri" runat="server" Text='<%# Bind("RETINERI") %>' Width="70px" />
+-                        <asp:RangeValidator ID="rvRetineri" runat="server" ControlToValidate="txtRetineri" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
++                        <asp:RequiredFieldValidator ID="rfvRetineri" runat="server" ControlToValidate="txtRetineri" ValidationGroup="EditRow" ErrorMessage="*" ForeColor="Red" Display="Dynamic" />
++                        <asp:RegularExpressionValidator ID="revRetineri" runat="server" ControlToValidate="txtRetineri" ValidationGroup="EditRow" ValidationExpression="^\d+$" ErrorMessage="Cifre!" ForeColor="Red" Display="Dynamic" />
++                        <asp:RangeValidator ID="rvRetineri" runat="server" ControlToValidate="txtRetineri" ValidationGroup="EditRow" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage=">=0!" ForeColor="Red" Display="Dynamic" />
+                     </EditItemTemplate>
+                 </asp:TemplateField>
+ 
+diff --git a/ActualizareDate.aspx.cs b/ActualizareDate.aspx.cs
+index 2222222..3333333 100644
+--- a/ActualizareDate.aspx.cs
++++ b/ActualizareDate.aspx.cs
+@@ -158,6 +158,8 @@
+ 
+     protected void btnSalveazaMultiplu_Click(object sender, EventArgs e)
+     {
++        if (!Page.IsValid) return;
++
+         using (OracleConnection conn = new OracleConnection(SecurityHelper.ConnectionString))
+         {
+             conn.Open();
+diff --git a/ModifProcente.aspx b/ModifProcente.aspx
+index 2222222..3333333 100644
+--- a/ModifProcente.aspx
++++ b/ModifProcente.aspx
+@@ -1,4 +1,4 @@
+-<%@ Page Title="Modificare Procente (Protejat Parola)" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="ModifProcente.aspx.cs" Inherits="ModifProcente" %>
++<%@ Page Title="Modificare Procente (Protejat Parola)" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="ModifProcente.aspx.cs" Inherits="ModifProcente" UnobtrusiveValidationMode="None" %>
+ 
+ <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+     <h3>Modificare procente contributii &amp; impozit (MODIF_PROCENTE)</h3>
+@@ -11,8 +11,9 @@
+         <div class="panel-body">
+             <label>Parola curenta:</label>
+             <asp:TextBox ID="txtParolaAcces" runat="server" TextMode="Password" CssClass="form-control" />
++            <asp:RequiredFieldValidator ID="rfvParolaAcces" runat="server" ControlToValidate="txtParolaAcces" ValidationGroup="AuthProcente" ErrorMessage="Introduceti parola!" ForeColor="Red" Display="Dynamic" />
+             <br />
+-            <asp:Button ID="btnVerificaParola" runat="server" Text="Deblocheaza editare procente" CssClass="btn btn-warning" OnClick="btnVerificaParola_Click" CausesValidation="false" />
++            <asp:Button ID="btnVerificaParola" runat="server" Text="Deblocheaza editare procente" CssClass="btn btn-warning" OnClick="btnVerificaParola_Click" CausesValidation="true" ValidationGroup="AuthProcente" />
+         </div>
+     </asp:Panel>
+ 
+@@ -22,24 +23,24 @@
+                 <td><strong>CAS_% (Pensie - ex: 0.25):</strong></td>
+                 <td>
+                     <asp:TextBox ID="txtCas" runat="server" CssClass="form-control" />
+-                    <asp:RequiredFieldValidator ID="rfvCas" runat="server" ControlToValidate="txtCas" ErrorMessage="Obligatoriu!" ForeColor="Red" Display="Dynamic" />
+-                    <asp:RangeValidator ID="rvCas" runat="server" ControlToValidate="txtCas" Type="Double" MinimumValue="0" MaximumValue="1" ErrorMessage="Valoare intre 0 si 1!" ForeColor="Red" Display="Dynamic" />
++                    <asp:RequiredFieldValidator ID="rfvCas" runat="server" ControlToValidate="txtCas" ValidationGroup="EditProcente" ErrorMessage="Obligatoriu!" ForeColor="Red" Display="Dynamic" />
++                    <asp:RegularExpressionValidator ID="revCas" runat="server" ControlToValidate="txtCas" ValidationGroup="EditProcente" ValidationExpression="^(0(\.\d{1,4})?|1(\.0{1,4})?)$" ErrorMessage="Valoare intre 0 si 1 cu punct (ex: 0.25)!" ForeColor="Red" Display="Dynamic" />
+                 </td>
+             </tr>
+             <tr>
+                 <td><strong>CASS_% (Sanatate - ex: 0.10):</strong></td>
+                 <td>
+                     <asp:TextBox ID="txtCass" runat="server" CssClass="form-control" />
+-                    <asp:RequiredFieldValidator ID="rfvCass" runat="server" ControlToValidate="txtCass" ErrorMessage="Obligatoriu!" ForeColor="Red" Display="Dynamic" />
+-                    <asp:RangeValidator ID="rvCass" runat="server" ControlToValidate="txtCass" Type="Double" MinimumValue="0" MaximumValue="1" ErrorMessage="Valoare intre 0 si 1!" ForeColor="Red" Display="Dynamic" />
++                    <asp:RequiredFieldValidator ID="rfvCass" runat="server" ControlToValidate="txtCass" ValidationGroup="EditProcente" ErrorMessage="Obligatoriu!" ForeColor="Red" Display="Dynamic" />
++                    <asp:RegularExpressionValidator ID="revCass" runat="server" ControlToValidate="txtCass" ValidationGroup="EditProcente" ValidationExpression="^(0(\.\d{1,4})?|1(\.0{1,4})?)$" ErrorMessage="Valoare intre 0 si 1 cu punct (ex: 0.10)!" ForeColor="Red" Display="Dynamic" />
+                 </td>
+             </tr>
+             <tr>
+                 <td><strong>IMPOZIT_% (Impozit - ex: 0.10):</strong></td>
+                 <td>
+                     <asp:TextBox ID="txtImpozit" runat="server" CssClass="form-control" />
+-                    <asp:RequiredFieldValidator ID="rfvImp" runat="server" ControlToValidate="txtImpozit" ErrorMessage="Obligatoriu!" ForeColor="Red" Display="Dynamic" />
+-                    <asp:RangeValidator ID="rvImp" runat="server" ControlToValidate="txtImpozit" Type="Double" MinimumValue="0" MaximumValue="1" ErrorMessage="Valoare intre 0 si 1!" ForeColor="Red" Display="Dynamic" />
++                    <asp:RequiredFieldValidator ID="rfvImp" runat="server" ControlToValidate="txtImpozit" ValidationGroup="EditProcente" ErrorMessage="Obligatoriu!" ForeColor="Red" Display="Dynamic" />
++                    <asp:RegularExpressionValidator ID="revImp" runat="server" ControlToValidate="txtImpozit" ValidationGroup="EditProcente" ValidationExpression="^(0(\.\d{1,4})?|1(\.0{1,4})?)$" ErrorMessage="Valoare intre 0 si 1 cu punct (ex: 0.10)!" ForeColor="Red" Display="Dynamic" />
+                 </td>
+             </tr>
+             <tr>
+@@ -50,7 +51,7 @@
+             </tr>
+             <tr>
+                 <td colspan="2" class="text-right">
+-                    <asp:Button ID="btnSalveazaProcente" runat="server" Text="Salveaza procente &amp; Recalculeaza salariile" CssClass="btn btn-success" OnClick="btnSalveazaProcente_Click" />
++                    <asp:Button ID="btnSalveazaProcente" runat="server" Text="Salveaza procente &amp; Recalculeaza salariile" CssClass="btn btn-success" OnClick="btnSalveazaProcente_Click" CausesValidation="true" ValidationGroup="EditProcente" />
+                 </td>
+             </tr>
+         </table>
+diff --git a/ModifProcente.aspx.cs b/ModifProcente.aspx.cs
+index 2222222..3333333 100644
+--- a/ModifProcente.aspx.cs
++++ b/ModifProcente.aspx.cs
+@@ -8,6 +8,8 @@
+ {
+     protected void btnVerificaParola_Click(object sender, EventArgs e)
+     {
++        if (!Page.IsValid) return;
++
+         string hashIntrodus = SecurityHelper.ComputeSha256Hash(txtParolaAcces.Text);
+ 
+         using (OracleConnection conn = new OracleConnection(SecurityHelper.ConnectionString))
+@@ -45,9 +47,18 @@
+     {
+         if (!Page.IsValid) return;
+ 
+-        decimal cas = decimal.Parse(txtCas.Text.Trim(), CultureInfo.InvariantCulture);
+-        decimal cass = decimal.Parse(txtCass.Text.Trim(), CultureInfo.InvariantCulture);
+-        decimal impozit = decimal.Parse(txtImpozit.Text.Trim(), CultureInfo.InvariantCulture);
++        decimal cas, cass, impozit;
++        bool okCas = decimal.TryParse(txtCas.Text.Trim().Replace(',', '.'), NumberStyles.Number, CultureInfo.InvariantCulture, out cas);
++        bool okCass = decimal.TryParse(txtCass.Text.Trim().Replace(',', '.'), NumberStyles.Number, CultureInfo.InvariantCulture, out cass);
++        bool okImp = decimal.TryParse(txtImpozit.Text.Trim().Replace(',', '.'), NumberStyles.Number, CultureInfo.InvariantCulture, out impozit);
++
++        if (!okCas || !okCass || !okImp || cas < 0 || cas > 1 || cass < 0 || cass > 1 || impozit < 0 || impozit > 1)
++        {
++            lblMesaj.ForeColor = System.Drawing.Color.Red;
++            lblMesaj.Text = "Procentele trebuie sa fie valori numerice intre 0 si 1 (ex: 0.25).";
++            return;
++        }
++
+         string parolaNouaHash = string.IsNullOrWhiteSpace(txtParolaNoua.Text)
+             ? null
+             : SecurityHelper.ComputeSha256Hash(txtParolaNoua.Text);

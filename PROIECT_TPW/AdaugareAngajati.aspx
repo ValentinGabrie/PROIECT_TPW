@@ -1,4 +1,4 @@
-<%@ Page Title="Adaugare Angajati" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="AdaugareAngajati.aspx.cs" Inherits="AdaugareAngajati" %>
+<%@ Page Title="Adaugare Angajati" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="AdaugareAngajati.aspx.cs" Inherits="AdaugareAngajati" UnobtrusiveValidationMode="None" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h3>Adaugare angajat nou</h3>
@@ -12,7 +12,7 @@
             <td>
                 <asp:TextBox ID="txtNume" runat="server" CssClass="form-control" />
                 <asp:RequiredFieldValidator ID="rfvNume" runat="server" ControlToValidate="txtNume" ErrorMessage="Introduceti numele!" ForeColor="Red" Display="Dynamic" />
-                <asp:RegularExpressionValidator ID="revNume" runat="server" ControlToValidate="txtNume" ValidationExpression="^[a-zA-Z\-\s]{1,50}$" ErrorMessage="Doar litere (max 50 caractere)!" ForeColor="Red" Display="Dynamic" />
+                <asp:RegularExpressionValidator ID="revNume" runat="server" ControlToValidate="txtNume" ValidationExpression="^[a-zA-Zãâî??ÃÂÎ??\-\s]{1,50}$" ErrorMessage="Doar litere (max 50 caractere)!" ForeColor="Red" Display="Dynamic" />
             </td>
         </tr>
         <tr>
@@ -20,7 +20,7 @@
             <td>
                 <asp:TextBox ID="txtPrenume" runat="server" CssClass="form-control" />
                 <asp:RequiredFieldValidator ID="rfvPrenume" runat="server" ControlToValidate="txtPrenume" ErrorMessage="Introduceti prenumele!" ForeColor="Red" Display="Dynamic" />
-                <asp:RegularExpressionValidator ID="revPrenume" runat="server" ControlToValidate="txtPrenume" ValidationExpression="^[a-zA-Z\-\s]{1,50}$" ErrorMessage="Doar litere (max 50 caractere)!" ForeColor="Red" Display="Dynamic" />
+                <asp:RegularExpressionValidator ID="revPrenume" runat="server" ControlToValidate="txtPrenume" ValidationExpression="^[a-zA-Zãâî??ÃÂÎ??\-\s]{1,50}$" ErrorMessage="Doar litere (max 50 caractere)!" ForeColor="Red" Display="Dynamic" />
             </td>
         </tr>
         <tr>
@@ -35,6 +35,7 @@
             <td>
                 <asp:TextBox ID="txtSalarBaza" runat="server" CssClass="form-control" />
                 <asp:RequiredFieldValidator ID="rfvSalar" runat="server" ControlToValidate="txtSalarBaza" ErrorMessage="Introduceti salarul de baza!" ForeColor="Red" Display="Dynamic" />
+                <asp:RegularExpressionValidator ID="revSalar" runat="server" ControlToValidate="txtSalarBaza" ValidationExpression="^\d+$" ErrorMessage="Doar valori numerice intregi pozitive!" ForeColor="Red" Display="Dynamic" />
                 <asp:RangeValidator ID="rvSalar" runat="server" ControlToValidate="txtSalarBaza" Type="Integer" MinimumValue="1" MaximumValue="1000000" ErrorMessage="Introduceti un numar intreg intre 1 si 1.000.000!" ForeColor="Red" Display="Dynamic" />
             </td>
         </tr>
@@ -43,6 +44,7 @@
             <td>
                 <asp:TextBox ID="txtSpor" runat="server" CssClass="form-control" Text="0" />
                 <asp:RequiredFieldValidator ID="rfvSpor" runat="server" ControlToValidate="txtSpor" ErrorMessage="Introduceti sporul (0 implicit)!" ForeColor="Red" Display="Dynamic" />
+                <asp:RegularExpressionValidator ID="revSpor" runat="server" ControlToValidate="txtSpor" ValidationExpression="^\d+$" ErrorMessage="Doar valori numerice intregi pozitive!" ForeColor="Red" Display="Dynamic" />
                 <asp:RangeValidator ID="rvSpor" runat="server" ControlToValidate="txtSpor" Type="Integer" MinimumValue="0" MaximumValue="100" ErrorMessage="Procentul trebuie sa fie intre 0 si 100!" ForeColor="Red" Display="Dynamic" />
             </td>
         </tr>
@@ -50,14 +52,18 @@
             <td><strong>Premii brute (RON):</strong></td>
             <td>
                 <asp:TextBox ID="txtPremii" runat="server" CssClass="form-control" Text="0" />
-                <asp:RangeValidator ID="rvPremii" runat="server" ControlToValidate="txtPremii" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage="Introduceti un numar intreg >= 0!" ForeColor="Red" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfvPremii" runat="server" ControlToValidate="txtPremii" ErrorMessage="Introduceti premiile (0 implicit)!" ForeColor="Red" Display="Dynamic" />
+                <asp:RegularExpressionValidator ID="revPremii" runat="server" ControlToValidate="txtPremii" ValidationExpression="^\d+$" ErrorMessage="Doar valori numerice intregi pozitive!" ForeColor="Red" Display="Dynamic" />
+                <asp:RangeValidator ID="rvPremii" runat="server" ControlToValidate="txtPremii" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage="Introduceti un numar intreg intre 0 si 1.000.000!" ForeColor="Red" Display="Dynamic" />
             </td>
         </tr>
         <tr>
             <td><strong>Retineri (RON):</strong></td>
             <td>
                 <asp:TextBox ID="txtRetineri" runat="server" CssClass="form-control" Text="0" />
-                <asp:RangeValidator ID="rvRetineri" runat="server" ControlToValidate="txtRetineri" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage="Introduceti un numar intreg >= 0!" ForeColor="Red" Display="Dynamic" />
+                <asp:RequiredFieldValidator ID="rfvRetineri" runat="server" ControlToValidate="txtRetineri" ErrorMessage="Introduceti retinerile (0 implicit)!" ForeColor="Red" Display="Dynamic" />
+                <asp:RegularExpressionValidator ID="revRetineri" runat="server" ControlToValidate="txtRetineri" ValidationExpression="^\d+$" ErrorMessage="Doar valori numerice intregi pozitive!" ForeColor="Red" Display="Dynamic" />
+                <asp:RangeValidator ID="rvRetineri" runat="server" ControlToValidate="txtRetineri" Type="Integer" MinimumValue="0" MaximumValue="1000000" ErrorMessage="Introduceti un numar intreg intre 0 si 1.000.000!" ForeColor="Red" Display="Dynamic" />
             </td>
         </tr>
         <tr>
