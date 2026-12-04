@@ -1,10 +1,7 @@
 <%@ Page Title="Adaugare Angajati" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="AdaugareAngajati.aspx.cs" Inherits="AdaugareAngajati" UnobtrusiveValidationMode="None" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
-    <h3>Adaugare angajat nou</h3>
-    <div class="help-box">
-        <strong>Indicatii de operare:</strong> Completati campurile de mai jos. Valorile implicite la angajare (<code>SPOR_% = 0</code>, <code>PREMII_BRUTE = 0</code>, <code>RETINERI = 0</code>) sunt precompletate. Dupa salvare, salariul se calculeaza automat, rezultatul este afisat mai jos, iar formularul ramane deschis pentru adaugarea urmatorului angajat.
-    </div>
+    <h3>Adaugare angajat</h3>
 
     <table class="table table-bordered" style="max-width:650px;">
         <tr>
@@ -67,14 +64,14 @@
             </td>
         </tr>
         <tr>
-            <td><strong>Poza angajat (optional - BLOB):</strong></td>
+            <td><strong>Poza (optional):</strong></td>
             <td>
                 <asp:FileUpload ID="fuPoza" runat="server" CssClass="form-control" />
             </td>
         </tr>
         <tr>
             <td colspan="2" class="text-right">
-                <asp:Button ID="btnAdauga" runat="server" Text="Adauga angajat &amp; Calculeaza salariu" CssClass="btn btn-success" OnClick="btnAdauga_Click" />
+                <asp:Button ID="btnAdauga" runat="server" Text="Adauga angajat" CssClass="btn btn-success" OnClick="btnAdauga_Click" />
             </td>
         </tr>
     </table>
@@ -83,7 +80,6 @@
     <br /><br />
 
     <asp:Panel ID="pnlRezultat" runat="server" Visible="false">
-        <h4>Ultimul angajat adaugat (salariu calculat automat):</h4>
         <div style="overflow-x:auto;">
             <asp:GridView ID="gvUltimul" runat="server" AutoGenerateColumns="True" CssClass="table table-bordered table-condensed" />
         </div>

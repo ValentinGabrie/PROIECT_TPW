@@ -2,16 +2,12 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h3>Stergere angajati</h3>
-    <div class="help-box">
-        <strong>Indicatii de operare:</strong> Cautati angajatul dupa Nume si/sau Prenume. Daca se gasesc mai multi angajati cu acelasi nume, selectati inregistrarea dorita din lista si confirmati stergerea.
-    </div>
-
     <div class="form-inline" style="margin-bottom:15px;">
         <label>Nume:</label>
         <asp:TextBox ID="txtNume" runat="server" CssClass="form-control" placeholder="Nume..." />
         <label style="margin-left:10px;">Prenume:</label>
         <asp:TextBox ID="txtPrenume" runat="server" CssClass="form-control" placeholder="Prenume..." />
-        <asp:Button ID="btnCauta" runat="server" Text="Cauta angajat" CssClass="btn btn-primary" OnClick="btnCauta_Click" />
+        <asp:Button ID="btnCauta" runat="server" Text="Cauta" CssClass="btn btn-primary" OnClick="btnCauta_Click" />
     </div>
 
     <asp:Label ID="lblMesaj" runat="server" Font-Bold="true"></asp:Label>
@@ -35,8 +31,8 @@
     <asp:Panel ID="pnlConfirmare" runat="server" Visible="false" CssClass="alert alert-danger">
         <asp:Label ID="lblConfirmare" runat="server" Font-Bold="true"></asp:Label>
         <br /><br />
-        <asp:Button ID="btnConfirmaStergere" runat="server" Text="Confirm stergerea definitiva" CssClass="btn btn-danger"
-            OnClientClick="return confirm('Sigur doriti stergerea acestui angajat din baza de date?');"
+        <asp:Button ID="btnConfirmaStergere" runat="server" Text="Confirma stergerea" CssClass="btn btn-danger"
+            OnClientClick="return confirm('Sigur doriti stergerea acestui angajat?');"
             OnClick="btnConfirmaStergere_Click" />
         <asp:Button ID="btnAnuleaza" runat="server" Text="Anuleaza" CssClass="btn btn-default" OnClick="btnAnuleaza_Click" />
     </asp:Panel>

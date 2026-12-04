@@ -1,15 +1,12 @@
-<%@ Page Title="Calcul Salarii (Read-Only &amp; Procedura Stocata)" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="CalculSalarii.aspx.cs" Inherits="CalculSalarii" %>
+<%@ Page Title="Calcul Salarii" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="CalculSalarii.aspx.cs" Inherits="CalculSalarii" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
-    <h3>Calcul salarii &amp; Vizualizare generala (Read-Only)</h3>
-    <div class="help-box">
-        <strong>Indicatii de operare:</strong> Salariile se calculeaza automat la fiecare adaugare/actualizare prin triggerul Oracle <code>TRG_ANGAJATI_CALC</code>. Puteti apasa butonul de recalculare pentru a rula explicit procedura stocata tranzactionala <code>SP_RECALCULEAZA_SALARII</code> pentru toti angajatii.
-    </div>
+    <h3>Calcul salarii</h3>
 
     <div class="form-inline" style="margin-bottom:15px;">
-        <asp:Button ID="btnRecalculeaza" runat="server" Text="Executa Recalculare Globala (SP_RECALCULEAZA_SALARII)" CssClass="btn btn-primary" OnClick="btnRecalculeaza_Click" />
+        <asp:Button ID="btnRecalculeaza" runat="server" Text="Recalculeaza salarii" CssClass="btn btn-primary" OnClick="btnRecalculeaza_Click" />
         &nbsp;|&nbsp;
-        <label>Cauta angajat:</label>
+        <label>Cauta:</label>
         <asp:TextBox ID="txtFiltru" runat="server" CssClass="form-control" placeholder="Nume sau prenume..." />
         <asp:Button ID="btnFiltreaza" runat="server" Text="Filtreaza" CssClass="btn btn-default" OnClick="btnFiltreaza_Click" />
     </div>

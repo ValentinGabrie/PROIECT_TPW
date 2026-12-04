@@ -1,19 +1,16 @@
-<%@ Page Title="Actualizare Date Angajati" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="ActualizareDate.aspx.cs" Inherits="ActualizareDate" UnobtrusiveValidationMode="None" %>
+<%@ Page Title="Actualizare Date" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="ActualizareDate.aspx.cs" Inherits="ActualizareDate" UnobtrusiveValidationMode="None" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
-    <h3>Actualizare date angajati</h3>
-    <div class="help-box">
-        <strong>Indicatii de operare:</strong> Puteti cauta un angajat dupa Nume sau Prenume (optimizat pentru peste 1000 angajati) sau puteti parcurge toate inregistrarile folosind paginarea. Apasati <em>Edit</em> pentru a modifica campurile editabile sau utilizati modul <em>Acordare rapida premii/retineri</em> pentru a actualiza mai multi angajati succesiv intr-o singura tranzactie. Coloanele pe fundal galben sunt calculate automat si nu pot fi editate direct.
-    </div>
+    <h3>Actualizare date</h3>
 
     <div class="form-inline" style="margin-bottom:15px;">
-        <label>Cautare Nume/Prenume:</label>
-        <asp:TextBox ID="txtCauta" runat="server" CssClass="form-control" placeholder="Introduceti nume sau prenume..."></asp:TextBox>
+        <label>Cautare:</label>
+        <asp:TextBox ID="txtCauta" runat="server" CssClass="form-control" placeholder="Nume sau prenume..."></asp:TextBox>
         <asp:Button ID="btnCauta" runat="server" Text="Cauta" CssClass="btn btn-primary" OnClick="btnCauta_Click" CausesValidation="false" />
-        <asp:Button ID="btnToti" runat="server" Text="Afiseaza toti" CssClass="btn btn-default" OnClick="btnToti_Click" CausesValidation="false" />
+        <asp:Button ID="btnToti" runat="server" Text="Toti" CssClass="btn btn-default" OnClick="btnToti_Click" CausesValidation="false" />
         &nbsp;|&nbsp;
-        <asp:Button ID="btnModMultiplu" runat="server" Text="Mod editare multipla (Premii / Retineri)" CssClass="btn btn-warning" OnClick="btnModMultiplu_Click" CausesValidation="false" />
-        <asp:Button ID="btnSalveazaMultiplu" runat="server" Text="Salveaza toate modificarile (Tranzactie)" CssClass="btn btn-success" Visible="false" OnClick="btnSalveazaMultiplu_Click" CausesValidation="true" ValidationGroup="BatchEdit" />
+        <asp:Button ID="btnModMultiplu" runat="server" Text="Editare multipla" CssClass="btn btn-warning" OnClick="btnModMultiplu_Click" CausesValidation="false" />
+        <asp:Button ID="btnSalveazaMultiplu" runat="server" Text="Salveaza modificarile" CssClass="btn btn-success" Visible="false" OnClick="btnSalveazaMultiplu_Click" CausesValidation="true" ValidationGroup="BatchEdit" />
     </div>
 
     <asp:Label ID="lblMesaj" runat="server" Font-Bold="true"></asp:Label>
