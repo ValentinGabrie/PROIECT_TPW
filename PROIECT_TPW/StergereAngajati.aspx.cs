@@ -29,13 +29,13 @@ public partial class StergereAngajati : Page
                 cmd.Connection = conn;
                 if (!string.IsNullOrWhiteSpace(txtNume.Text))
                 {
-                    sql += " AND UPPER(NUME) LIKE :pNume";
-                    cmd.Parameters.Add("pNume", OracleDbType.Varchar2).Value = "%" + txtNume.Text.Trim().ToUpper() + "%";
+                    sql += " AND UPPER(NUME) = :pNume";
+                    cmd.Parameters.Add("pNume", OracleDbType.Varchar2).Value = txtNume.Text.Trim().ToUpper();
                 }
                 if (!string.IsNullOrWhiteSpace(txtPrenume.Text))
                 {
-                    sql += " AND UPPER(PRENUME) LIKE :pPrenume";
-                    cmd.Parameters.Add("pPrenume", OracleDbType.Varchar2).Value = "%" + txtPrenume.Text.Trim().ToUpper() + "%";
+                    sql += " AND UPPER(PRENUME) = :pPrenume";
+                    cmd.Parameters.Add("pPrenume", OracleDbType.Varchar2).Value = txtPrenume.Text.Trim().ToUpper();
                 }
                 sql += " ORDER BY NR_CRT";
                 cmd.CommandText = sql;

@@ -6,7 +6,6 @@
         <div class="panel-custom">
             <h2>Generare Fluturas / Stat de Plata (Crystal Reports SP33)</h2>
 
-            <!-- Exact controls required in Fig. 3 of Crystal-Reports-SP33 PDF -->
             <asp:GridView ID="GridView1" runat="server" CssClass="grid-view-custom"></asp:GridView>
             <br />
 
@@ -18,7 +17,6 @@
             <asp:Label ID="lblReportStatus" runat="server" CssClass="status-msg" Text="Raportul este pregatit."></asp:Label>
             <hr />
 
-            <!-- CrystalReportViewer Control -->
             <CR:CrystalReportViewer ID="CrystalReportViewer1" runat="server" AutoDataBind="true" ToolPanelView="None" />
         </div>
     </div>

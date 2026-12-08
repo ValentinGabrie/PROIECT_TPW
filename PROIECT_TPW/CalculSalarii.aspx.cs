@@ -26,8 +26,9 @@ public partial class CalculSalarii : Page
                 cmd.Connection = conn;
                 if (!string.IsNullOrWhiteSpace(txtFiltru.Text))
                 {
-                    sql += " WHERE UPPER(NUME) LIKE :pF OR UPPER(PRENUME) LIKE :pF";
-                    cmd.Parameters.Add("pF", OracleDbType.Varchar2).Value = "%" + txtFiltru.Text.Trim().ToUpper() + "%";
+                    cmd.BindByName = true;
+                    sql += " WHERE UPPER(NUME) = :pF OR UPPER(PRENUME) = :pF OR UPPER(NUME || ' ' || PRENUME) = :pF";
+                    cmd.Parameters.Add("pF", OracleDbType.Varchar2).Value = txtFiltru.Text.Trim().ToUpper();
                 }
                 sql += " ORDER BY NR_CRT";
                 cmd.CommandText = sql;
@@ -56,7 +57,7 @@ public partial class CalculSalarii : Page
                 }
 
                 lblMesaj.ForeColor = System.Drawing.Color.Green;
-                lblMesaj.Text = "Calculul salariilor pentru toti angajatii s-a incheiat cu succes (tranzactie finalizata)!";
+                lblMesaj.Text = "Calculul salariilor pentru toti angajatii s-a incheiat cu succes!";
                 IncarcaDate();
             }
             catch (Exception ex)

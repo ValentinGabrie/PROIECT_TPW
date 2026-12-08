@@ -1,7 +1,3 @@
--- ============================================================================
--- SCRIPT EXTERN SQL*Plus - PROIECT ASP.NET APLICATIE SALARIZARE
--- Se ruleaza din SQL*Plus ANTERIOR lansarii aplicatiei Web!
--- ============================================================================
 -- PAS 1 (conectat ca system as sysdba, o singura data):
 --   ALTER SESSION SET "_ORACLE_SCRIPT"=true;
 --   CREATE USER student IDENTIFIED BY student;
@@ -10,7 +6,6 @@
 --   CONN student/student;
 -- ============================================================================
 
--- Curatare obiecte anterioare (daca exista)
 BEGIN EXECUTE IMMEDIATE 'DROP TRIGGER TRG_ANGAJATI_CALC'; EXCEPTION WHEN OTHERS THEN NULL; END;
 /
 BEGIN EXECUTE IMMEDIATE 'DROP PROCEDURE SP_RECALCULEAZA_SALARII'; EXCEPTION WHEN OTHERS THEN NULL; END;
@@ -26,7 +21,6 @@ BEGIN EXECUTE IMMEDIATE 'DROP TABLE PROCENTE CASCADE CONSTRAINTS'; EXCEPTION WHE
 
 -- 1. Tabela suplimentara PROCENTE (cu parola criptata SHA-256)
 -- Parola implicita: "admin123"
--- SHA-256("admin123") = 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9
 CREATE TABLE PROCENTE (
     ID           INTEGER PRIMARY KEY,
     CAS_PROC     NUMBER(5,4) DEFAULT 0.25 NOT NULL CHECK (CAS_PROC >= 0 AND CAS_PROC <= 1),
@@ -60,7 +54,7 @@ CREATE TABLE ANGAJATI (
     POZA           BLOB
 );
 
--- 4. Trigger automat pentru auto-increment NR_CRT si recalculare automata a salariului
+-- 4. Trigger automat pentru auto-increment NR_CRT si recalculare salariului
 CREATE OR REPLACE TRIGGER TRG_ANGAJATI_CALC
 BEFORE INSERT OR UPDATE ON ANGAJATI
 FOR EACH ROW
@@ -91,7 +85,7 @@ BEGIN
 END;
 /
 
--- 5. Procedura stocata tranzactionala pentru recalcularea salariilor tuturor angajatilor
+-- 5. Procedura stocata tranzactionala pentru recalcularea salariilor
 CREATE OR REPLACE PROCEDURE SP_RECALCULEAZA_SALARII
 AS
     v_cas_proc     NUMBER(5,4);
@@ -127,7 +121,7 @@ EXCEPTION
 END;
 /
 
--- 6. Procedura stocata tranzactionala pentru modificarea procentelor si recalculare atomica
+-- 6. Procedura stocata tranzactionala pentru modificarea procentelor si recalculare
 CREATE OR REPLACE PROCEDURE SP_MODIFICA_PROCENTE (
     p_cas     IN NUMBER,
     p_cass    IN NUMBER,
@@ -152,7 +146,7 @@ EXCEPTION
 END;
 /
 
--- 7. Populare initiala (inclusiv inregistrarea obligatorie de test: Popescu Ion)
+-- 7. Populare initiala
 INSERT INTO ANGAJATI (NUME, PRENUME, FUNCTIE, SALAR_BAZA, SPOR_PROC, PREMII_BRUTE, RETINERI)
 VALUES ('Popescu', 'Ion', 'Inginer', 4000, 10, 0, 0);
 
@@ -164,8 +158,3 @@ VALUES ('Georgescu', 'Dan', 'Director', 8000, 15, 500, 0);
 
 COMMIT;
 
--- 8. Verificare calcule (Popescu Ion trebuie sa aiba: 4400, 2860, 286, 1100, 440, 2574)
-SELECT NR_CRT, NUME, PRENUME, SALAR_BAZA, SPOR_PROC, PREMII_BRUTE,
-       TOTAL_BRUT, BRUT_IMPOZABIL, IMPOZIT, CAS, CASS, RETINERI, VIRAT_CARD
-FROM ANGAJATI
-ORDER BY NR_CRT;

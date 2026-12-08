@@ -37,8 +37,9 @@ public partial class Fluturasi : Page
                     cmd.Connection = conn;
                     if (!string.IsNullOrWhiteSpace(filtru))
                     {
-                        sql += " WHERE UPPER(NUME) LIKE :pF OR UPPER(PRENUME) LIKE :pF";
-                        cmd.Parameters.Add("pF", OracleDbType.Varchar2).Value = "%" + filtru.ToUpper() + "%";
+                        cmd.BindByName = true;
+                        sql += " WHERE UPPER(NUME) = :pF OR UPPER(PRENUME) = :pF OR UPPER(NUME || ' ' || PRENUME) = :pF";
+                        cmd.Parameters.Add("pF", OracleDbType.Varchar2).Value = filtru.ToUpper();
                     }
                     sql += " ORDER BY NR_CRT";
                     cmd.CommandText = sql;

@@ -16,18 +16,18 @@ public partial class SiteMaster : MasterPage
 
     protected void Page_Init(object sender, EventArgs e)
     {
-        // The code below helps to protect against XSRF attacks
+        
         var requestCookie = Request.Cookies[AntiXsrfTokenKey];
         Guid requestCookieGuidValue;
         if (requestCookie != null && Guid.TryParse(requestCookie.Value, out requestCookieGuidValue))
         {
-            // Use the Anti-XSRF token from the cookie
+            
             _antiXsrfTokenValue = requestCookie.Value;
             Page.ViewStateUserKey = _antiXsrfTokenValue;
         }
         else
         {
-            // Generate a new Anti-XSRF token and save to the cookie
+            
             _antiXsrfTokenValue = Guid.NewGuid().ToString("N");
             Page.ViewStateUserKey = _antiXsrfTokenValue;
 
@@ -50,7 +50,7 @@ public partial class SiteMaster : MasterPage
     {
         if (!IsPostBack)
         {
-            // Set Anti-XSRF token
+            
             ViewState[AntiXsrfTokenKey] = Page.ViewStateUserKey;
             ViewState[AntiXsrfUserNameKey] = Context.User.Identity.Name ?? String.Empty;
         }

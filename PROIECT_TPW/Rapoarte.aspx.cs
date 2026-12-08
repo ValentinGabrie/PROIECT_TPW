@@ -41,7 +41,7 @@ public partial class Rapoarte : System.Web.UI.Page
             da.Fill(ds, "angajati");
             conn.Close();
 
-            // 1. Bind GridView via C# code (NOT Design Wizard!)
+            // 1. Bind GridView via C# code
             GridView1.DataSource = ds.Tables["angajati"].DefaultView;
             GridView1.DataBind();
 

@@ -34,8 +34,9 @@ public partial class ActualizareDate : Page
                 cmd.Connection = conn;
                 if (!string.IsNullOrWhiteSpace(txtCauta.Text))
                 {
-                    sql += " WHERE UPPER(NUME) LIKE :pCauta OR UPPER(PRENUME) LIKE :pCauta";
-                    cmd.Parameters.Add("pCauta", OracleDbType.Varchar2).Value = "%" + txtCauta.Text.Trim().ToUpper() + "%";
+                    cmd.BindByName = true;
+                    sql += " WHERE UPPER(NUME) = :pCauta OR UPPER(PRENUME) = :pCauta OR UPPER(NUME || ' ' || PRENUME) = :pCauta";
+                    cmd.Parameters.Add("pCauta", OracleDbType.Varchar2).Value = txtCauta.Text.Trim().ToUpper();
                 }
                 sql += " ORDER BY NR_CRT";
                 cmd.CommandText = sql;
@@ -191,13 +192,13 @@ public partial class ActualizareDate : Page
                 btnSalveazaMultiplu.Visible = false;
                 btnModMultiplu.Text = "Mod editare multipla (Premii / Retineri)";
                 lblMesaj.ForeColor = System.Drawing.Color.Green;
-                lblMesaj.Text = "Toate modificarile multiple au fost salvate atomic (tranzactional) si salariile recalculate!";
+                lblMesaj.Text = "Toate modificarile multiple au fost salvate si salariile recalculate!";
             }
             catch (Exception ex)
             {
                 tx.Rollback();
                 lblMesaj.ForeColor = System.Drawing.Color.Red;
-                lblMesaj.Text = "Tranzactie anulata (ROLLBACK): " + ex.Message;
+                lblMesaj.Text = "Tranzactie anulata: " + ex.Message;
             }
         }
 
